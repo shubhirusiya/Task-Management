@@ -1,0 +1,201 @@
+/* General styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat", serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    min-height: 100vh;
+}
+.taskbox::-webkit-scrollbar {
+    display: none; 
+  }
+/* Container styling */
+.todocontainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 100%;
+    
+    height:400px; /* Fixed height */
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2), -5px -5px 15px #ffffff;
+     /* Prevent content overflow */
+     overflow: hidden;
+    z-index:10;
+}
+.categories::-webkit-scrollbar {
+    display: none; 
+  }
+
+/* Header styling */
+h5 {
+    text-align: center;
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-family: "Montserrat", serif;
+    font-weight: 500;
+
+}
+
+/* Input field styling */
+header form {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px; /* Space between input and button */
+    font-family: "Montserrat", serif;
+
+}
+
+/* Input field styling */
+.todo-input {
+    flex: 1; /* Allow input to take up available space */
+    width: 350px;
+    max-width: 350px;
+    padding: 8px;
+    border-radius: 20px;
+    border: none;
+    background-color: #ffffff;
+    box-shadow: 5px 5px 10px #bebebe, -5px -5px 10px #ffffff;
+    font-size: 14px;
+    font-family: "Montserrat", serif;
+
+}
+
+/* Add Task button */
+.todo-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 15px;
+    background-color: #ffffff;
+    color: #333;
+    box-shadow: 5px 5px 10px #bebebe, -5px -5px 10px #ffffff;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: "Montserrat", serif;
+    width:100px;
+
+}
+
+
+/* Task list container with scrolling */
+.mylist {
+    width:530px;
+    max-height: calc(100% - 100px); /* Adjust based on header and input sizes */
+    overflow-y: auto; /* Add vertical scroll */
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    padding-right: 5px; /* Space for scroll bar */
+
+}
+
+.mylist ul {
+    list-style-type: none;
+    padding-left:10px;
+    margin: 0;
+}
+
+/* Task item styling */
+.todoitem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    background-color: #ffffff;
+    
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    
+}
+
+.checklist{
+    text-decoration:line-through;
+}
+.notchecklist{
+    text-decoration: none;
+}
+/* Task item text */
+.todoitem span {
+    font-size: 16px;
+    color: #333;
+    flex-grow: 1;
+    margin-right: 10px;
+    word-wrap: break-word;
+    font-family: "Montserrat", serif;
+
+}
+
+/* Task item buttons */
+.checkbtn, .deletebtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 5px;
+    color: #666;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover effects for buttons */
+.checkbtn:hover {
+    color: #28a745; /* Green for check */
+    transform: scale(1.2);
+}
+
+.deletebtn:hover {
+    color: #dc3545; /* Red for delete */
+    transform: scale(1.2);
+}
+
+/* Space between buttons */
+.checkbtn {
+    margin-right: 10px;
+}
+
+.clearbtn  {
+    padding: 8px 20px;
+    border: 1px solid grey;
+    border-radius: 15px;
+    background-color: #ffffff;
+    color: #333;
+    /* box-shadow: 5px 5px 10px #bebebe, -5px -5px 10px #ffffff; */
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: "Montserrat", serif;
+    align-items: center;
+    margin-left: 220px;
+
+
+}
+.clearbtn:hover{
+    background-color: #dc3545;
+    color: #f3f0f0;
+}
+
+.priority {
+    font-family: "Montserrat", serif;
+
+    flex: 0 0 100px; /* Fixed width for alignment */
+    text-align: center;
+    
+}
+
+.check{
+    text-decoration: line-through;
+}
+
+.notcheck
+{
+    text-decoration: none;
+}
+

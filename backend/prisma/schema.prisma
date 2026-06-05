@@ -1,0 +1,121 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+
+model User{ 
+  id             Int          @id @default(autoincrement())
+  name           String        
+  email          String        @unique
+  profile_pic    String?  
+  notes          notes[]  
+  events         events[]  
+  tasks          tasks[]
+  subjects       subjects[]
+  flashcards     flashcards[]
+  categories     category[]
+}
+
+
+model category{
+
+  id Int @id @default(autoincrement())
+  name String @unique
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+  tasks tasks[]
+
+ 
+}
+
+
+model tasks{
+  id Int @id @default(autoincrement())
+  title String @unique
+  
+  start_date String 
+  end_date String
+  status Boolean @default(false)
+  user User @relation(fields: [userID],references: [id], onDelete:Cascade)
+  category category? @relation(fields: [categoryId],references: [id])
+  categoryId Int
+  userID Int
+}
+
+model events{
+
+  id Int @id @default(autoincrement())
+  title String  @unique
+  priority String
+  start_date String
+  end_date String
+  description String? @db.MediumText()
+  status Boolean @default(false)
+  image images[]
+  notes notes[]
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  userId Int
+}
+
+model images{
+  id Int @id @default(autoincrement())
+  url String
+  event events? @relation(fields: [eventId],references: [id], onDelete: Cascade)
+  eventId Int
+}
+
+model notes{
+  id Int @id @default(autoincrement())
+  title  String  @unique
+  content String @db.LongText
+  created_at DateTime @default(now())
+  event events?  @relation(fields: [eventId],references: [id], onDelete: Cascade)
+  eventId Int?
+  user User? @relation(fields: [userId], references: [id],onDelete:Cascade)
+  userId Int
+}
+
+model subjects{
+
+  id Int @id @default(autoincrement())
+  name String @unique
+  user User @relation(fields: [userid],references: [id], onDelete:Cascade)
+  userid Int
+  flashcards flashcards[]
+
+}
+
+
+model flashcards{
+  id Int @id @default(autoincrement())
+  question String
+  answer String
+  user User @relation(fields: [userid], references: [id])
+  userid Int
+  subject subjects @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  subjectId Int 
+}
+
+
+
+
+
+
+
+
+
+
+ 
+  
+

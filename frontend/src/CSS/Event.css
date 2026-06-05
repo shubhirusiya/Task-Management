@@ -1,0 +1,162 @@
+/* General styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Montserrat", serif;
+    background-color: #f4f4f4;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    
+}
+
+/* Container styling */
+.Eventcontainer {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: center;
+    width: 330px;
+    max-width: 330px;
+    max-height: 500px; /* Fixed height */
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2), -5px -5px 15px #ffffff;
+    /* overflow: hidden; Prevent content overflow */
+    
+    height: 260px;
+}
+
+/* Header styling */
+h5 {
+    text-align: center;
+    color: #333;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-family: "Montserrat", serif;
+    font-weight: 500;
+
+}
+
+/* Input field styling */
+
+
+/* Input field styling */
+
+
+/* Add Task button */
+.todo-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 15px;
+    background-color: #ffffff;
+    color: #333;
+    /* box-shadow: 5px 5px 10px #bebebe, -5px -5px 10px #ffffff; */
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: "Montserrat", serif;
+    width:300px;
+
+}
+
+
+/* Task list container with scrolling */
+.Eventlist {
+    width:350px;
+    max-height: calc(100% - 100px); /* Adjust based on header and input sizes */
+    overflow-y: auto; /* Add vertical scroll */
+    overflow-x: hidden; /* Prevent horizontal scroll */
+    padding-right: 5px; /* Space for scroll bar */
+
+}
+
+.Eventlist ul {
+    list-style-type: none;
+    padding-left:10px;
+    margin: 0;
+}
+
+/* Task item styling */
+.Eventitem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 5px;
+    height:80px;
+    background-color: #ffffff;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+    
+}
+
+
+.checklist{
+    text-decoration:line-through;
+}
+.notchecklist{
+    text-decoration: none;
+}
+/* Task item text */
+.Eventitem span {
+    font-size: 16px;
+    color: #333;
+    flex-grow: 1;
+    margin-right: 10px;
+    word-wrap: break-word;
+    font-family: "Montserrat", serif;
+
+}
+
+/* Task item buttons */
+.checkbtn, .deletebtn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 5px;
+    color: #666;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover effects for buttons */
+.checkbtn:hover {
+    color: #28a745; /* Green for check */
+    transform: scale(1.2);
+}
+
+.deletebtn:hover {
+    color: #dc3545; /* Red for delete */
+    transform: scale(1.2);
+}
+
+/* Space between buttons */
+.checkbtn {
+    margin-right: 10px;
+}
+
+.clearbtn  {
+    padding: 8px 20px;
+    border: 1px solid grey;
+    border-radius: 15px;
+    background-color: #ffffff;
+    color: #333;
+    /* box-shadow: 5px 5px 10px #bebebe, -5px -5px 10px #ffffff; */
+    font-size: 13px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    font-family: "Montserrat", serif;
+    align-items: center;
+    margin-left: 120px;
+
+
+}
+.clearbtn:hover{
+    background-color: #dc3545;
+    color: #f3f0f0;
+}
+
